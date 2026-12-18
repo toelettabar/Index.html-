@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buon Natale, Valentina!</title>
+<meta name="claude:search" content="Biglietto di auguri di Natale interattivo per Valentina. Tocca il pacco regalo per scoprire un biglietto del concerto di Achille Lauro a San Siro. Sfondo natalizio rosso e verde con neve che cade, stile cartolina digitale.">
+<style>
+:root{--bg1:#7a0f1e;--bg2:#0f3d2b;--gold:#f5c542;--paper:#fffaf0;--ink:#1d1d1f;--red:#c8102e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#fff;
+background:radial-gradient(circle at 50% 0%,var(--bg1),var(--bg2) 85%) fixed;overflow-x:hidden;text-align:center}
+main{max-width:480px;margin:0 auto;padding:28px 18px 40px;position:relative;z-index:2}
+h1{font-size:2rem;margin:6px 0 6px;color:var(--gold);text-shadow:0 2px 8px #0006}
+p.sub{margin:0 0 18px;font-size:1.05rem;line-height:1.5;opacity:.95}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.snow i{position:absolute;top:-10px;color:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+/* gift */
+.stage{height:230px;position:relative;margin:10px auto}
+.gift{position:absolute;left:50%;bottom:0;width:170px;height:150px;margin-left:-85px;border:0;background:none;cursor:pointer;
+animation:bob 1.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.body{position:absolute;bottom:0;width:170px;height:115px;background:var(--red);border-radius:6px;box-shadow:0 10px 20px #0006}
+.body:after{content:"";position:absolute;left:50%;margin-left:-14px;width:28px;top:0;bottom:0;background:var(--gold)}
+.lid{position:absolute;bottom:105px;left:-8px;width:186px;height:42px;background:#e01b3c;border-radius:6px;transition:transform .7s cubic-bezier(.3,1.6,.5,1),opacity .7s;transform-origin:left bottom}
+.lid:after{content:"";position:absolute;left:50%;margin-left:-14px;width:28px;top:0;bottom:0;background:var(--gold)}
+.lid:before{content:"🎀";position:absolute;left:50%;top:-30px;margin-left:-20px;font-size:40px;z-index:2}
+.gift.open{animation:none}
+.gift.open .lid{transform:translate(40px,-90px) rotate(28deg);opacity:0}
+.hint{font-size:.95rem;color:var(--gold);margin-top:6px;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.glow{position:absolute;left:50%;bottom:90px;width:150px;height:150px;margin-left:-75px;border-radius:50%;
+background:radial-gradient(#ffe68a,#0000 70%);opacity:0;transition:opacity .6s}
+.open+.glow,.stage.open .glow{opacity:1}
+/* ticket */
+.ticket-wrap{perspective:900px;display:none}
+.ticket-wrap.show{display:block}
+.ticket{background:var(--paper);color:var(--ink);border-radius:14px;overflow:hidden;text-align:left;
+box-shadow:0 18px 40px #0008;animation:pop .8s cubic-bezier(.2,1.3,.4,1) both;transform-origin:top center}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotateX(-60deg) scale(.8)}to{opacity:1;transform:none}}
+.t-head{background:#0b1d4a;color:#fff;padding:8px 14px;font:700 .8rem Arial,sans-serif;letter-spacing:.08em;display:flex;justify-content:space-between}
+.t-body{padding:14px 16px;position:relative}
+.artist{font:800 1.9rem Arial,sans-serif;margin:0;line-height:1}
+.tour{font:600 .95rem Arial,sans-serif;letter-spacing:.2em;margin:4px 0 12px;color:#555}
+.row{font:.95rem Arial,sans-serif;margin:2px 0}
+.zone{font:800 1.05rem Arial,sans-serif;margin:8px 0 2px}
+.seat{display:flex;gap:18px;margin-top:10px;font:600 .85rem Arial,sans-serif;color:#555}
+.seat b{display:block;font-size:1.9rem;color:var(--ink);line-height:1}
+.cut{border-top:2px dashed #bbb;margin:0 10px}
+.t-foot{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font:.8rem Arial,sans-serif}
+.name{font:700 1rem Arial,sans-serif}
+.bars{height:44px;width:130px;background:repeating-linear-gradient(90deg,#111 0 2px,#fff 2px 4px,#111 4px 5px,#fff 5px 8px,#111 8px 11px,#fff 11px 12px);border-radius:2px;opacity:.85}
+.msg{margin-top:20px;line-height:1.55;font-size:1.05rem}
+.msg strong{color:var(--gold)}
+.sign{margin-top:10px;font-style:italic;color:var(--gold)}
+button.again{margin-top:16px;background:none;border:1px solid var(--gold);color:var(--gold);padding:8px 18px;border-radius:20px;font:inherit;cursor:pointer}
+.conf{position:fixed;top:-12px;font-size:20px;pointer-events:none;z-index:5;animation:fall 3s linear forwards}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+  <h1>🎄 Buon Natale, Valentina! 🎄</h1>
+  <p class="sub" id="sub">Ho un pensiero speciale per te.<br>Tocca il pacco per scartarlo!</p>
+
+  <div class="stage" id="stage">
+    <div class="glow"></div>
+    <button class="gift" id="gift" aria-label="Apri il pacco regalo">
+      <div class="body"></div><div class="lid"></div>
+    </button>
+  </div>
+  <div class="hint" id="hint">✨ tocca il regalo ✨</div>
+
+  <div class="ticket-wrap" id="tw">
+    <div class="ticket">
+      <div class="t-head"><span>IL TUO BIGLIETTO</span><span>TITOLO DIGITALE</span></div>
+      <div class="t-body">
+        <h2 class="artist">Achille Lauro</h2>
+        <div class="tour">PER SEMPRE NOI · STADI 2027</div>
+        <div class="row">📍 Stadio San Siro, Milano</div>
+        <div class="row">📅 15 Giugno 2027 · Ore 20:30</div>
+        <div class="zone">III Anello BLU e VERDE Numerato</div>
+        <div class="row">3 Anello Blu 310 · Ingresso 13</div>
+        <div class="seat"><div>FILA<b>5</b></div><div>POSTO<b>8</b></div><div>TIPO<b style="font-size:1.1rem;padding-top:8px">Intero</b></div></div>
+      </div>
+      <div class="cut"></div>
+      <div class="t-foot"><div><div class="name">Rosato Valentina</div><div style="color:#777">Biglietto 2 di 2</div></div><div class="bars" aria-hidden="true"></div></div>
+    </div>
+    <p class="msg">Quest’anno il regalo non si scarta soltanto: <strong>si vive</strong>.<br>
+    Una serata di musica, voci e luci sotto il cielo di San Siro, da cantare a squarciagola insieme. 🎤<br>
+    Ti auguro un Natale pieno di calore e un anno nuovo pieno di sorprese!</p>
+    <div class="sign">Con affetto, Federica ❤️</div>
+    <button class="again" id="again">🎁 Richiudi il pacco</button>
+  </div>
+</main>
+<script>
+(function(){
+  var snow=document.getElementById('snow');
+  for(var i=0;i<40;i++){var s=document.createElement('i');s.textContent='❄';
+    s.style.left=Math.random()*100+'%';s.style.fontSize=(8+Math.random()*14)+'px';
+    s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';snow.appendChild(s);}
+  var gift=document.getElementById('gift'),tw=document.getElementById('tw'),stage=document.getElementById('stage'),
+      hint=document.getElementById('hint'),sub=document.getElementById('sub');
+  function confetti(){
+    var e=['🎉','✨','⭐','🎊','❄️','🎄'];
+    for(var i=0;i<34;i++){(function(){var c=document.createElement('div');c.className='conf';
+      c.textContent=e[Math.floor(Math.random()*e.length)];c.style.left=Math.random()*100+'%';
+      c.style.animationDuration=(2+Math.random()*2)+'s';c.style.animationDelay=(Math.random()*.5)+'s';
+      document.body.appendChild(c);setTimeout(function(){c.remove()},4500);})();}
+  }
+  function openGift(){
+    if(gift.classList.contains('open'))return;
+    gift.classList.add('open');stage.classList.add('open');hint.style.display='none';
+    sub.innerHTML='Sorpresa! Questo è per te… 💫';confetti();
+    setTimeout(function(){tw.classList.add('show');stage.style.display='none';
+      tw.scrollIntoView({behavior:'smooth',block:'start'});},900);
+  }
+  gift.addEventListener('click',openGift);
+  document.getElementById('again').addEventListener('click',function(){
+    tw.classList.remove('show');stage.style.display='';gift.classList.remove('open');stage.classList.remove('open');
+    hint.style.display='';sub.innerHTML='Ho un pensiero speciale per te.<br>Tocca il pacco per scartarlo!';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
